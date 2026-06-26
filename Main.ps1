@@ -116,8 +116,7 @@ Begin {
             [Parameter(Mandatory)]
             [String]$Message,
             [ValidateSet('Information', 'Warning', 'Error', 'Verbose')]
-            [String]$Type = 'Information',
-            [Switch]$Detail
+            [String]$Type = 'Information'
         )
 
         switch ($Type) {
@@ -128,10 +127,7 @@ Begin {
         }
 
         #region Log file
-        if (
-            $script:LogFilePath -and
-            (-not $Detail -or $script:Detailed)
-        ) {
+        if ($script:LogFilePath) {
             try {
                 $line = '{0} [{1}] {2}' -f
                 (Get-Date -Format 's'), $Type.ToUpper(), $Message
@@ -527,7 +523,6 @@ $Body
         $script:LogFilePath = $null
         $script:HistoryFilePath = $null
         $script:EventLogEnabled = $false
-        $script:Detailed = $false
         $script:MailReady = $false
 
         #region Test ScriptPath exists
@@ -694,8 +689,6 @@ $Body
 
             $logFolderItem = New-Item -Path $logFolderPath -ItemType 'Directory' -Force -ErrorAction 'Stop'
 
-            $script:Detailed = [Boolean]$jsonFileContent.Settings.SaveLogFiles.Detailed
-
             $logStem = '{0} - {1}' -f
             (Get-Date -Format 'yyyy_MM_dd_HHmm_(dddd)'), $script:ScriptName
             $logFile = Join-Path $logFolderItem.FullName $logStem
@@ -797,7 +790,7 @@ Process {
         }
         $filesToPrint = @($filesToPrint)
 
-        Write-Log -Detail -Type 'Information' -Message (
+        Write-Log -Type 'Information' -Message (
             "{0} file(s) to print ('When' = '{1}')" -f $filesToPrint.Count, $printWhen
         )
         #endregion

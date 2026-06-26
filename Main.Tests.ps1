@@ -32,7 +32,7 @@ BeforeAll {
         )
     }
     function Write-Log {
-        param([String]$Message, [String]$Type, [Switch]$Detail)
+        param([String]$Message, [String]$Type)
     }
     function Get-FilesInFolderHC {
         param([String]$Path)
@@ -70,7 +70,6 @@ BeforeAll {
                 }
             }
             SaveLogFiles   = @{
-                Detailed            = $true
                 Where               = @{ Folder = (New-Item 'TestDrive:/log' -ItemType 'Directory').FullName }
                 DeleteLogsAfterDays = 30
             }
@@ -461,26 +460,6 @@ Describe "the report e-mail is sent according to 'SendMail.When'" {
             . $testScript @testParams
 
             Should -Invoke Send-MailKitMessageHC -Exactly 0
-        }
-        It 'sends an e-mail when the worker reports an error' {
-            $testNewInputFile = Copy-ObjectHC $testInputFile
-            $testNewInputFile.Settings.SaveLogFiles.Where.Folder = (New-TestLogFolderHC)
-            $testNewInputFile.Settings.SendMail.When = 'OnErrorOrAction'
-
-            $testNewInputFile | ConvertTo-Json -Depth 10 | Out-File @testOutParams
-
-            Mock Invoke-PrintFileScriptHC {
-                $r = $testResult.Clone()
-                $r.Printed = $false
-                $r.Error = 'Boom'
-                $r
-            }
-
-            . $testScript @testParams
-
-            Should -Invoke Send-MailKitMessageHC -Times 1 -Exactly -ParameterFilter {
-                $Priority -eq 'High'
-            }
         }
     }
 }

@@ -57,7 +57,7 @@ See `Example.json`; the `?` block documents every field inline. Top-level shape:
   "Settings": {
     "ScriptName":  "Print file in folder",
     "SendMail":    { /* From, To/Bcc, Subject, Body, Smtp{…}, AssemblyPath{…} */ },
-    "SaveLogFiles":  { "Detailed": true, "Where": { "Folder": "…" }, "DeleteLogsAfterDays": 30 },
+    "SaveLogFiles":  { "Where": { "Folder": "…" }, "DeleteLogsAfterDays": 30 },
     "SaveInEventLog": { "Save": true, "LogName": "Scripts" }
   }
 }

@@ -30,7 +30,6 @@
       }
     },
     "SaveLogFiles": {
-      "Detailed": true,
       "Where": {
         "Folder": "C:\\Log\\File or folder\\Print file in folder"
       },
@@ -74,7 +73,6 @@
         }
       },
       "SaveLogFiles": {
-        "Detailed": "(Mandatory) When true, the script writes additional granular detail lines to the .txt log file. Possible values: true or false.",
         "Where": {
           "Folder": "(Mandatory) The folder where log files and the print history file are created. The print history file ('<ScriptName> - PrintHistory.json') is required for de-duplication and is never deleted by 'DeleteLogsAfterDays'. Supports environment variables (e.g., 'ENV:LOG_FOLDER')."
         },
