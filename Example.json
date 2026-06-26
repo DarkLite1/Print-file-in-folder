@@ -1,0 +1,89 @@
+{
+  "PrintFile": {
+    "Folder": "\\\\server\\share\\PrintQueue",
+    "Printer": {
+      "Name": "BELPRLIXH609",
+      "Port": 9100
+    },
+    "When": "OnlyWhenNotPrinted"
+  },
+  "Settings": {
+    "ScriptName": "Print file in folder",
+    "SendMail": {
+      "From": "no-reply-automation@heidelbergmaterials.com",
+      "FromDisplayName": "Print file in folder",
+      "When": "OnErrorOrAction",
+      "To": ["brecht.gijbels@heidelbergmaterials.com"],
+      "Bcc": [],
+      "Subject": "",
+      "Body": "Automatically print files found in a folder.",
+      "Smtp": {
+        "ServerName": "SERVER1.EXAMPLE.COM",
+        "Port": 25,
+        "ConnectionType": "None",
+        "UserName": "",
+        "Password": ""
+      },
+      "AssemblyPath": {
+        "MailKit": "C:\\Program Files\\PackageManagement\\NuGet\\Packages\\MailKit.4.13.0\\lib\\net8.0\\MailKit.dll",
+        "MimeKit": "C:\\Program Files\\PackageManagement\\NuGet\\Packages\\MimeKit.4.13.0\\lib\\net8.0\\MimeKit.dll"
+      }
+    },
+    "SaveLogFiles": {
+      "Detailed": true,
+      "Where": {
+        "Folder": "C:\\Log\\File or folder\\Print file in folder"
+      },
+      "DeleteLogsAfterDays": 30
+    },
+    "SaveInEventLog": {
+      "Save": true,
+      "LogName": "Scripts"
+    }
+  },
+  "?": {
+    "PrintFile": {
+      "Folder": "(Mandatory) The folder containing the files to print. Can be a local path ('C:\\Print') or a UNC path ('\\\\server\\share\\Print'). Supports environment variables (e.g., 'ENV:PRINT_FOLDER').",
+      "Printer": {
+        "Name": "(Mandatory) The name or IP address of the printer.",
+        "Port": "(Mandatory) The TCP port of the printer. Raw (RAW9100) printing typically uses port 9100."
+      },
+      "When": "(Mandatory) When to print files in the folder. Possible values: 'OnlyWhenNotPrinted' - only print files that have not been printed before (tracked in the print history file); 'Always' - print every file in the folder on each run."
+    },
+    "Settings": {
+      "ScriptName": "(Mandatory) Name of the script, used in the log file names, the print history file name and the event log source.",
+      "SendMail": {
+        "From": "(Mandatory) The sender's email address. Supports environment variables (e.g., 'ENV:MAIL_FROM_ADDRESS').",
+        "FromDisplayName": "(Optional) The display name to show for the sender. Supports environment variables (e.g., 'ENV:MAIL_FROM_DISPLAY_NAME').",
+        "When": "(Mandatory) Specifies when to send an email notification. Possible values: 'OnError' - Send email only when an error occurs; 'OnErrorOrAction' - Send email when the script printed file(s) or when errors occurred; 'Always' - Send an email when the script is finished, regardless of success or failure; 'Never' - Do not send email.",
+        "To": "(Mandatory 'To' or 'Bcc') An array of recipient email addresses. The report email is sent to all addresses in the array.",
+        "Bcc": "(Mandatory 'To' or 'Bcc') An array of BCC email addresses.",
+        "Subject": "(Optional) The subject line of the email. Default value: 'N printed' or 'N printed, N errors'.",
+        "Body": "(Optional) An introduction paragraph added above the standard report (summary table + print history table).",
+        "Smtp": {
+          "ServerName": "(Mandatory) The hostname or IP address of the SMTP server. Supports environment variables (e.g., 'ENV:SMTP_SERVER').",
+          "Port": "(Mandatory) The port number of the SMTP server. Possible values: 25, 465, 587, 2525. Supports environment variables (e.g., 'ENV:SMTP_PORT').",
+          "ConnectionType": "(Optional) The connection type for the SMTP server. Possible values: 'None', 'Auto', 'SslOnConnect', 'StartTls', 'StartTlsWhenAvailable'. Default value: 'None'. Supports environment variables (e.g., 'ENV:SMTP_CONNECTION_TYPE').",
+          "UserName": "(Optional) The username for authenticating with the SMTP server. If undefined or NULL, no authentication is attempted. Supports environment variables (e.g., 'ENV:SMTP_USERNAME').",
+          "Password": "(Optional) The password for authenticating with the SMTP server. If undefined or NULL, no authentication is attempted. Supports environment variables (e.g., 'ENV:SMTP_PASSWORD')."
+        },
+        "AssemblyPath": {
+          "?": "To use email functionality, install the following packages: 'Install-Package -Name MailKit -Source https://www.nuget.org/api/v2 -Scope AllUsers -SkipDependencies' and 'Install-Package -Name MimeKit -Source https://www.nuget.org/api/v2 -Scope AllUsers -SkipDependencies'",
+          "MailKit": "(Mandatory) Path to the MailKit.dll assembly. Supports environment variables (e.g., 'ENV:MAILKIT_ASSEMBLY').",
+          "MimeKit": "(Mandatory) Path to the MimeKit.dll assembly. Supports environment variables (e.g., 'ENV:MIMEKIT_ASSEMBLY')."
+        }
+      },
+      "SaveLogFiles": {
+        "Detailed": "(Mandatory) When true, the script writes additional granular detail lines to the .txt log file. Possible values: true or false.",
+        "Where": {
+          "Folder": "(Mandatory) The folder where log files and the print history file are created. The print history file ('<ScriptName> - PrintHistory.json') is required for de-duplication and is never deleted by 'DeleteLogsAfterDays'. Supports environment variables (e.g., 'ENV:LOG_FOLDER')."
+        },
+        "DeleteLogsAfterDays": "(Optional) The number of days to keep timestamped log files (.txt, .xlsx, .html). Files older than this value (based on their last write time) are removed. The print history file is never removed. If not specified or 0, logs are kept indefinitely. CAUTION: Ensure the log folder is dedicated to this script's log files."
+      },
+      "SaveInEventLog": {
+        "Save": "(Mandatory) Whether to log messages to the Windows event log. Possible values: true or false.",
+        "LogName": "(Mandatory when Save is true) The name of the event log to write to (e.g., 'Application' or a custom log name like 'Scripts'). The event source used is the value of 'Settings.ScriptName'. Creating a new event source the first time requires administrator rights. Supports environment variables (e.g., 'ENV:EVENT_LOG_NAME')."
+      }
+    }
+  }
+}
